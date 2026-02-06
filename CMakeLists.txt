@@ -4,7 +4,7 @@ project(HelloQT VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick)
+find_package(Qt6 REQUIRED COMPONENTS Quick LinguistTools)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
@@ -16,6 +16,13 @@ qt_add_qml_module(appHelloQT
     URI HelloQT
     QML_FILES
         Main.qml
+)
+
+qt_add_translations(appHelloQT
+    TS_FILES
+        i18n/app_en_US.ts
+        i18n/app_zh_CN.ts
+    RESOURCE_PREFIX "/i18n"
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

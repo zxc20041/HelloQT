@@ -1,4 +1,30 @@
 /.qtcreator
 /.vscode
 /build
+/build-*/
 /Generated
+/tools
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.ninja
+.ninja_deps
+.ninja_log
+compile_commands.json
+
+# Qt Creator / Qt build artifacts
+*.pro.user
+*.pro.user.*
+*.qmlc
+*.jsc
+*.rcc
+
+# AppImage outputs
+*.AppImage
+
+# Misc
+.cache/
+*.autosave

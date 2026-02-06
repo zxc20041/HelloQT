@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=HelloQT
+Exec=appHelloQT
+Icon=appHelloQT
+Categories=Utility;
+Terminal=false
