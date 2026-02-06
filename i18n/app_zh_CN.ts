@@ -23,6 +23,22 @@
             <translation>跟随系统</translation>
         </message>
         <message>
+            <source>Style</source>
+            <translation>样式</translation>
+        </message>
+        <message>
+            <source>Fusion</source>
+            <translation>Fusion</translation>
+        </message>
+        <message>
+            <source>Material</source>
+            <translation>Material</translation>
+        </message>
+        <message>
+            <source>Restart to apply</source>
+            <translation>重启生效</translation>
+        </message>
+        <message>
             <source>Language</source>
             <translation>语言</translation>
         </message>

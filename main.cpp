@@ -3,6 +3,8 @@
 #include <QLocale>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QQuickStyle>
+#include <QSettings>
 #include <QTranslator>
 
 class LanguageManager : public QObject
@@ -63,13 +65,64 @@ private:
     QString m_language;
 };
 
+class StyleManager : public QObject
+{
+    Q_OBJECT
+    Q_PROPERTY(QString style READ style WRITE setStyle NOTIFY styleChanged)
+    Q_PROPERTY(bool restartRequired READ restartRequired NOTIFY restartRequiredChanged)
+
+public:
+    explicit StyleManager(QObject *parent = nullptr)
+        : QObject(parent)
+    {
+        QSettings settings("HelloQT", "HelloQT");
+        m_style = settings.value("ui/style", "Fusion").toString();
+    }
+
+    QString style() const
+    {
+        return m_style;
+    }
+
+    bool restartRequired() const
+    {
+        return m_restartRequired;
+    }
+
+    Q_INVOKABLE void setStyle(const QString &style)
+    {
+        if (style == m_style) {
+            return;
+        }
+
+        m_style = style;
+        QSettings settings("HelloQT", "HelloQT");
+        settings.setValue("ui/style", m_style);
+        m_restartRequired = true;
+        emit styleChanged();
+        emit restartRequiredChanged();
+    }
+
+private:
+    QString m_style;
+    bool m_restartRequired = false;
+
+signals:
+    void styleChanged();
+    void restartRequiredChanged();
+};
+
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
 
+    StyleManager styleManager;
+    QQuickStyle::setStyle(styleManager.style());
+
     QQmlApplicationEngine engine;
     LanguageManager languageManager(&engine);
     languageManager.setLanguage(LanguageManager::systemLanguage());
+    engine.rootContext()->setContextProperty("styleManager", &styleManager);
     engine.rootContext()->setContextProperty("languageManager", &languageManager);
     QObject::connect(
         &engine,

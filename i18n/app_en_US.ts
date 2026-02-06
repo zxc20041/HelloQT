@@ -23,6 +23,22 @@
             <translation>Follow System</translation>
         </message>
         <message>
+            <source>Style</source>
+            <translation>Style</translation>
+        </message>
+        <message>
+            <source>Fusion</source>
+            <translation>Fusion</translation>
+        </message>
+        <message>
+            <source>Material</source>
+            <translation>Material</translation>
+        </message>
+        <message>
+            <source>Restart to apply</source>
+            <translation>Restart to apply</translation>
+        </message>
+        <message>
             <source>Language</source>
             <translation>Language</translation>
         </message>

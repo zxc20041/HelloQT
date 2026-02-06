@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls 2.15
+import QtQuick.Controls.Material
 
 ApplicationWindow {
     width: 640
@@ -15,6 +16,14 @@ ApplicationWindow {
     property int themeMode: themeSystem
 
     SystemPalette { id: systemPalette }
+
+    onThemeModeChanged: applyTheme()
+
+    Material.theme: themeMode === themeDark
+        ? Material.Dark
+        : themeMode === themeLight
+            ? Material.Light
+            : (Qt.styleHints.colorScheme === Qt.Dark ? Material.Dark : Material.Light)
 
     function applyTheme() {
         if (themeMode === themeLight) {
@@ -85,6 +94,18 @@ ApplicationWindow {
     }
 
     TextMetrics {
+        id: styleFusionMetrics
+        text: qsTr("Fusion")
+        font: styleSelector.font
+    }
+
+    TextMetrics {
+        id: styleMaterialMetrics
+        text: qsTr("Material")
+        font: styleSelector.font
+    }
+
+    TextMetrics {
         id: languageEnglishMetrics
         text: qsTr("English")
         font: languageSelector.font
@@ -104,13 +125,91 @@ ApplicationWindow {
         spacing: 8
 
         Label {
+            text: qsTr("Style")
+        }
+
+        ComboBox {
+            id: styleSelector
+            model: [qsTr("Fusion"), qsTr("Material")]
+            implicitWidth: Math.max(160, Math.max(styleFusionMetrics.width, styleMaterialMetrics.width) + 36 + (indicator ? indicator.width : 0))
+            contentItem: Text {
+                text: styleSelector.displayText
+                color: styleSelector.palette.buttonText
+                anchors.fill: parent
+                verticalAlignment: Text.AlignVCenter
+                elide: Text.ElideRight
+                leftPadding: 8
+                rightPadding: styleSelector.indicator ? styleSelector.indicator.width + 12 : 8
+            }
+            background: Rectangle {
+                color: styleSelector.palette.button
+                radius: 4
+                border.color: styleSelector.palette.windowText
+                border.width: 1
+            }
+            delegate: ItemDelegate {
+                width: styleSelector.width
+                leftPadding: 8
+                rightPadding: 8
+                text: modelData
+                contentItem: Text {
+                    text: modelData
+                    color: styleSelector.palette.windowText
+                    anchors.fill: parent
+                    verticalAlignment: Text.AlignVCenter
+                    elide: Text.ElideRight
+                }
+                background: Rectangle {
+                    color: highlighted ? styleSelector.palette.highlight : styleSelector.palette.base
+                }
+            }
+            popup: Popup {
+                y: styleSelector.height + 4
+                width: styleSelector.width
+                implicitHeight: contentItem.implicitHeight
+                padding: 4
+                contentItem: ListView {
+                    clip: true
+                    implicitHeight: contentHeight
+                    model: styleSelector.popup.visible ? styleSelector.delegateModel : null
+                    currentIndex: styleSelector.highlightedIndex
+                }
+                background: Rectangle {
+                    color: styleSelector.palette.base
+                    border.color: styleSelector.palette.windowText
+                    radius: 4
+                }
+            }
+            onActivated: {
+                if (styleManager) {
+                    styleManager.setStyle(model[currentIndex])
+                }
+            }
+            Component.onCompleted: {
+                if (styleManager && styleManager.style === "Material") {
+                    currentIndex = 1
+                } else {
+                    currentIndex = 0
+                }
+            }
+        }
+
+        Label {
+            text: qsTr("Restart to apply")
+            visible: styleManager && styleManager.restartRequired
+            color: palette.windowText
+            opacity: 0.7
+            font.pointSize: 10
+        }
+
+        Label {
             text: qsTr("Theme")
         }
 
         ComboBox {
             id: themeSelector
             model: [qsTr("Light"), qsTr("Dark"), qsTr("Follow System")]
-            currentIndex: themeSystem
+            currentIndex: themeMode
             implicitWidth: Math.max(160, Math.max(themeLightMetrics.width, Math.max(themeDarkMetrics.width, themeSystemMetrics.width)) + 36 + (indicator ? indicator.width : 0))
             contentItem: Text {
                 text: themeSelector.displayText
@@ -160,10 +259,7 @@ ApplicationWindow {
                     radius: 4
                 }
             }
-            onCurrentIndexChanged: {
-                themeMode = currentIndex
-                applyTheme()
-            }
+            onActivated: themeMode = currentIndex
         }
 
         Label {
