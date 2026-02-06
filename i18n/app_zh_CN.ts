@@ -35,6 +35,14 @@
             <translation>Material</translation>
         </message>
         <message>
+            <source>Applied style: %1</source>
+            <translation>当前样式：%1</translation>
+        </message>
+        <message>
+            <source>Applied style: unknown</source>
+            <translation>当前样式：未知</translation>
+        </message>
+        <message>
             <source>Restart to apply</source>
             <translation>重启生效</translation>
         </message>

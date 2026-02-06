@@ -35,6 +35,14 @@
             <translation>Material</translation>
         </message>
         <message>
+            <source>Applied style: %1</source>
+            <translation>Applied style: %1</translation>
+        </message>
+        <message>
+            <source>Applied style: unknown</source>
+            <translation>Applied style: unknown</translation>
+        </message>
+        <message>
             <source>Restart to apply</source>
             <translation>Restart to apply</translation>
         </message>

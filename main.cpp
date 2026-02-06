@@ -69,6 +69,7 @@ class StyleManager : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(QString style READ style WRITE setStyle NOTIFY styleChanged)
+    Q_PROPERTY(QString effectiveStyle READ effectiveStyle NOTIFY effectiveStyleChanged)
     Q_PROPERTY(bool restartRequired READ restartRequired NOTIFY restartRequiredChanged)
 
 public:
@@ -82,6 +83,11 @@ public:
     QString style() const
     {
         return m_style;
+    }
+
+    QString effectiveStyle() const
+    {
+        return m_effectiveStyle;
     }
 
     bool restartRequired() const
@@ -103,12 +109,24 @@ public:
         emit restartRequiredChanged();
     }
 
+    void setEffectiveStyle(const QString &style)
+    {
+        if (style == m_effectiveStyle) {
+            return;
+        }
+
+        m_effectiveStyle = style;
+        emit effectiveStyleChanged();
+    }
+
 private:
     QString m_style;
+    QString m_effectiveStyle;
     bool m_restartRequired = false;
 
 signals:
     void styleChanged();
+    void effectiveStyleChanged();
     void restartRequiredChanged();
 };
 
@@ -118,6 +136,7 @@ int main(int argc, char *argv[])
 
     StyleManager styleManager;
     QQuickStyle::setStyle(styleManager.style());
+    styleManager.setEffectiveStyle(QQuickStyle::name());
 
     QQmlApplicationEngine engine;
     LanguageManager languageManager(&engine);

@@ -132,54 +132,6 @@ ApplicationWindow {
             id: styleSelector
             model: [qsTr("Fusion"), qsTr("Material")]
             implicitWidth: Math.max(160, Math.max(styleFusionMetrics.width, styleMaterialMetrics.width) + 36 + (indicator ? indicator.width : 0))
-            contentItem: Text {
-                text: styleSelector.displayText
-                color: styleSelector.palette.buttonText
-                anchors.fill: parent
-                verticalAlignment: Text.AlignVCenter
-                elide: Text.ElideRight
-                leftPadding: 8
-                rightPadding: styleSelector.indicator ? styleSelector.indicator.width + 12 : 8
-            }
-            background: Rectangle {
-                color: styleSelector.palette.button
-                radius: 4
-                border.color: styleSelector.palette.windowText
-                border.width: 1
-            }
-            delegate: ItemDelegate {
-                width: styleSelector.width
-                leftPadding: 8
-                rightPadding: 8
-                text: modelData
-                contentItem: Text {
-                    text: modelData
-                    color: styleSelector.palette.windowText
-                    anchors.fill: parent
-                    verticalAlignment: Text.AlignVCenter
-                    elide: Text.ElideRight
-                }
-                background: Rectangle {
-                    color: highlighted ? styleSelector.palette.highlight : styleSelector.palette.base
-                }
-            }
-            popup: Popup {
-                y: styleSelector.height + 4
-                width: styleSelector.width
-                implicitHeight: contentItem.implicitHeight
-                padding: 4
-                contentItem: ListView {
-                    clip: true
-                    implicitHeight: contentHeight
-                    model: styleSelector.popup.visible ? styleSelector.delegateModel : null
-                    currentIndex: styleSelector.highlightedIndex
-                }
-                background: Rectangle {
-                    color: styleSelector.palette.base
-                    border.color: styleSelector.palette.windowText
-                    radius: 4
-                }
-            }
             onActivated: {
                 if (styleManager) {
                     styleManager.setStyle(model[currentIndex])
@@ -192,6 +144,13 @@ ApplicationWindow {
                     currentIndex = 0
                 }
             }
+        }
+
+        Label {
+            text: styleManager ? qsTr("Applied style: %1").arg(styleManager.effectiveStyle) : qsTr("Applied style: unknown")
+            color: palette.windowText
+            opacity: 0.7
+            font.pointSize: 10
         }
 
         Label {
@@ -211,54 +170,6 @@ ApplicationWindow {
             model: [qsTr("Light"), qsTr("Dark"), qsTr("Follow System")]
             currentIndex: themeMode
             implicitWidth: Math.max(160, Math.max(themeLightMetrics.width, Math.max(themeDarkMetrics.width, themeSystemMetrics.width)) + 36 + (indicator ? indicator.width : 0))
-            contentItem: Text {
-                text: themeSelector.displayText
-                color: themeSelector.palette.buttonText
-                anchors.fill: parent
-                verticalAlignment: Text.AlignVCenter
-                elide: Text.ElideRight
-                leftPadding: 8
-                rightPadding: themeSelector.indicator ? themeSelector.indicator.width + 12 : 8
-            }
-            background: Rectangle {
-                color: themeSelector.palette.button
-                radius: 4
-                border.color: themeSelector.palette.windowText
-                border.width: 1
-            }
-            delegate: ItemDelegate {
-                width: themeSelector.width
-                leftPadding: 8
-                rightPadding: 8
-                text: modelData
-                contentItem: Text {
-                    text: modelData
-                    color: themeSelector.palette.windowText
-                    anchors.fill: parent
-                    verticalAlignment: Text.AlignVCenter
-                    elide: Text.ElideRight
-                }
-                background: Rectangle {
-                    color: highlighted ? themeSelector.palette.highlight : themeSelector.palette.base
-                }
-            }
-            popup: Popup {
-                y: themeSelector.height + 4
-                width: themeSelector.width
-                implicitHeight: contentItem.implicitHeight
-                padding: 4
-                contentItem: ListView {
-                    clip: true
-                    implicitHeight: contentHeight
-                    model: themeSelector.popup.visible ? themeSelector.delegateModel : null
-                    currentIndex: themeSelector.highlightedIndex
-                }
-                background: Rectangle {
-                    color: themeSelector.palette.base
-                    border.color: themeSelector.palette.windowText
-                    radius: 4
-                }
-            }
             onActivated: themeMode = currentIndex
         }
 
@@ -274,54 +185,6 @@ ApplicationWindow {
                 { text: qsTr("Simplified Chinese"), code: "zh_CN" }
             ]
             implicitWidth: Math.max(160, Math.max(languageEnglishMetrics.width, languageChineseMetrics.width) + 36 + (indicator ? indicator.width : 0))
-            contentItem: Text {
-                text: languageSelector.displayText
-                color: languageSelector.palette.buttonText
-                anchors.fill: parent
-                verticalAlignment: Text.AlignVCenter
-                elide: Text.ElideRight
-                leftPadding: 8
-                rightPadding: languageSelector.indicator ? languageSelector.indicator.width + 12 : 8
-            }
-            background: Rectangle {
-                color: languageSelector.palette.button
-                radius: 4
-                border.color: languageSelector.palette.windowText
-                border.width: 1
-            }
-            delegate: ItemDelegate {
-                width: languageSelector.width
-                leftPadding: 8
-                rightPadding: 8
-                text: modelData.text
-                contentItem: Text {
-                    text: modelData.text
-                    color: languageSelector.palette.windowText
-                    anchors.fill: parent
-                    verticalAlignment: Text.AlignVCenter
-                    elide: Text.ElideRight
-                }
-                background: Rectangle {
-                    color: highlighted ? languageSelector.palette.highlight : languageSelector.palette.base
-                }
-            }
-            popup: Popup {
-                y: languageSelector.height + 4
-                width: languageSelector.width
-                implicitHeight: contentItem.implicitHeight
-                padding: 4
-                contentItem: ListView {
-                    clip: true
-                    implicitHeight: contentHeight
-                    model: languageSelector.popup.visible ? languageSelector.delegateModel : null
-                    currentIndex: languageSelector.highlightedIndex
-                }
-                background: Rectangle {
-                    color: languageSelector.palette.base
-                    border.color: languageSelector.palette.windowText
-                    radius: 4
-                }
-            }
             onActivated: {
                 var entry = model[currentIndex]
                 if (entry && languageManager) {
@@ -346,16 +209,7 @@ ApplicationWindow {
         height: 65
         text: qsTr("Button")
 
-        contentItem: Text {
-            text: button.text
-            color: button.palette.buttonText
-            horizontalAlignment: Text.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
-            elide: Text.ElideRight
-        }
-
         font.pointSize: 12
-        icon.color: button.palette.highlight
 
         Connections {
             target: button
